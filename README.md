@@ -1,17 +1,12 @@
-# Differential Transcendence of Discrete Arithmetic Asian Option Prices
+# Arithmetic Asian option prices
 
-Andrei Sadchikov, Bocconi University
+[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean companion](lean/README.md) · [Figure scripts](numerics/)
 
-The paper proves that under Black–Scholes, the price of a fixed-strike arithmetic Asian call or put with positive volatility and positive weights on at least two distinct future fixing dates is differentially transcendental in strike. The result holds on every nonempty open interval of positive strikes and extends to lognormal baskets with a nondegenerate Gaussian log vector and a unique largest marginal variance.
+Under Black–Scholes, with positive volatility and positive weights on at least two distinct future fixing dates, neither the fixed-strike arithmetic Asian call nor the put satisfies a nonzero algebraic ODE in strike on any open interval of positive strikes. All other inputs are fixed.
 
-- [Preprint PDF](paper/main.pdf) and [LaTeX source](paper/main.tex)
-- [Lean verification guide](lean/README.md)
-- [Reproducible figures and numerical checks](numerics/)
-- [Study questions](docs/study-questions.md) and [citation metadata](CITATION.cff)
+## Lean
 
-## Lean status
-
-The companion formalizes parts of the Black–Scholes proof. The final declaration `discreteAsian_of_maillet_of_tailIdentity` takes two explicit premises. `EulerMaillet` supplies the coefficient bound for formal solutions of algebraic ODEs. `PriceODETailIdentity` supplies the analytic passage from an ODE for the price to the identity for its Gaussian tail expansion. The preprint gives the full mathematical argument.
+The companion formalizes parts of the proof. Its final theorem assumes Maillet’s coefficient bound and the analytic passage from a price ODE to an identity for the Gaussian tail expansion.
 
 ```sh
 cd lean
@@ -20,24 +15,4 @@ lake build
 lake env lean Check.lean
 ```
 
-## Reproduce the paper
-
-The checked-in vector figures are included in the LaTeX build.
-
-```sh
-cd paper
-latexmk -pdf -halt-on-error -interaction=nonstopmode main.tex
-```
-
-To regenerate the figures, install Matplotlib and run the following from the repository root.
-
-```sh
-python3 numerics/check_tail.py
-python3 numerics/plot_study_figures.py
-```
-
-To regenerate the source archive for a preprint submission, run `python3 tools/package_arxiv.py <output.zip>` from the repository root.
-
-## Provenance
-
-The paper acknowledges AI assistance in developing and checking the proof and in drafting and revising the manuscript. The Lean project adapts the ODE evaluator from the American put formalization. See [third-party notices](THIRD_PARTY.md) for attribution and licensing.
+[Build results](https://github.com/aesadchikov/arithmetic-asian-transcendence/actions/workflows/lean.yml)
