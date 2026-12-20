@@ -6,6 +6,7 @@ authors:
     given-names: Andrei
     affiliation: Bocconi University
 version: "0.1.0"
+repository-code: "https://github.com/aesadchikov/arithmetic-asian-transcendence"
 preferred-citation:
   type: unpublished
   title: "Differential transcendence of discretely sampled arithmetic Asian option prices"
