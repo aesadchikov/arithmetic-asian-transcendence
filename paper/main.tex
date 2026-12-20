@@ -1,12 +1,11 @@
 \documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[a4paper,textwidth=160mm,textheight=246mm,centering]{geometry}
-\usepackage{amssymb}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{xcolor}
-\definecolor{linkink}{RGB}{24,61,92}
+\usepackage[a4paper,textwidth=154mm,textheight=243mm,centering]{geometry}
+\usepackage{amssymb,graphicx,xcolor}
+\usepackage{placeins}
+\definecolor{headingink}{HTML}{193A52}
+\definecolor{linkink}{HTML}{006E97}
 \usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink]{hyperref}
 \hypersetup{
   pdftitle={Differential transcendence of discretely sampled arithmetic Asian option prices},
@@ -16,7 +15,17 @@
 \setlength{\parskip}{5pt plus 1pt minus 1pt}
 \setlength{\emergencystretch}{1em}
 \raggedbottom
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}
+  \normalfont\sffamily\LARGE\bfseries\color{headingink}\@title\par
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {16pt plus 4pt minus 2pt}{6pt}{\normalfont\sffamily\large\bfseries\color{headingink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {11pt plus 3pt minus 2pt}{4pt}{\normalfont\sffamily\bfseries\color{headingink}}}
+\makeatother
 \newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
 \newcommand{\N}{\mathbb N}
@@ -29,497 +38,617 @@
 \begin{document}
 
 \begin{abstract}
-A fixed-strike arithmetic Asian call or put under Black--Scholes with
-positive volatility, positive weights and a finite grid of at least two
-distinct future fixings satisfies no algebraic ordinary differential equation in strike
-on any open interval of positive strikes. The result also applies to
-positive-weight lognormal baskets with a nondegenerate Gaussian
-log-price vector and a unique largest marginal variance. It uses
-an expansion of the normalized right-tail density. An algebraic
-differential equation for the option price would force a formal
-power series with quadratic-exponential coefficients to have
-finite Gevrey order, contradicting Maillet's theorem.
+A fixed-strike arithmetic Asian call or put under Black--Scholes satisfies
+no nonzero algebraic ordinary differential equation in strike on any
+open interval of positive strikes. This holds for positive volatility,
+positive weights and any finite grid of at least two distinct future
+fixings. The result extends to nondegenerate Gaussian log-price vectors
+with a unique largest marginal variance. We normalize the log-basket
+density by the dominant Gaussian density and expand the remaining
+corrections. A price equation would force a formal series built from
+those corrections to satisfy Maillet's coefficient bound. Gaussian
+moments make its coefficients grow too fast.
 \end{abstract}
 \maketitle
 
-\noindent\textbf{Keywords.} Arithmetic Asian options, sums of lognormals,
-differential transcendence, algebraic differential equations, Gevrey order.
-
-\section{Statement}
+\section{The strike theorem}
 \label{sec:statement}
 
-Fix the model parameters, sampling dates, weights and payment date.
-We vary only the strike \(K\), which is the cash amount compared with
-the arithmetic average at expiry. In Black--Scholes, if \(S_{t_i}\)
-is the spot at fixing date \(t_i\) and \(a_i>0\) is its weight, the
-underlying of the option payoff is \(A=\sum_i a_i S_{t_i}\).
-The weights can sum to one or include another fixed scale.
-
-Let \(A=\sum_{i=1}^{N}e^{Z_i}\), where \((Z_1,\ldots,Z_N)\) is a
-real Gaussian vector with positive definite covariance matrix,
-\(N\geq2\). Assume \(V=\Var(Z_N)>\Var(Z_i)\) for \(i<N\).
-Positive weights can be included in the means of the \(Z_i\).
-For a constant discount factor \(b>0\), put
+A fixed-strike arithmetic Asian option compares the strike \(K\) with
+\(A=\sum_i a_i S_{t_i}\), a weighted sum of prices observed on fixed dates.
+The weights \(a_i>0\) can have any fixed scale. Hold the model, weights,
+fixing dates and payment date fixed while varying \(K\). With discount
+factor \(b>0\), the call and put are
 \[
-  C(K)=b\,\E(A-K)^+,\qquad P(K)=b\,\E(K-A)^+,\qquad K>0 .
+  C(K)=b\,\E(A-K)^+,\qquad P(K)=b\,\E(K-A)^+ .
 \]
+An algebraic ordinary differential equation (ODE) is a polynomial
+relation among the price and finitely many of its strike derivatives,
+with coefficients in \(\C(K)\). It can be nonlinear, as in
+\(K(C')^2+C C''=0\).
 
 \begin{theorem}\label{thm:asian}
-On every nonempty open subinterval of \(K>0\), both \(C(K)\)
-and \(P(K)\) are differentially transcendental over \(\C(K)\).
-That is, no nonzero polynomial in the function and finitely many
-of its derivatives with rational-function coefficients in \(K\)
-vanishes identically on such an interval.
+Let \(A=\sum_{i=1}^{N}e^{Z_i}\), where \(N\geq2\) and
+\((Z_1,\ldots,Z_N)\) is a real Gaussian vector with positive definite
+covariance and a unique largest marginal variance. For any constant
+discount factor \(b>0\), both \(C\) and \(P\) are differentially
+transcendental over \(\C(K)\) on every nonempty open subinterval of
+\(K>0\). In other words, neither price satisfies a nonzero algebraic
+ODE there.
 
-In particular this holds for a Black--Scholes fixed-strike
-arithmetic Asian option with \(\sigma>0\), positive weights, and
-any finite grid \(0<t_1<\cdots<t_N\) with \(N\geq2\).
+In particular, this holds under Black--Scholes with \(\sigma>0\),
+positive weights, and any grid \(0<t_1<\cdots<t_N\) with \(N\geq2\).
 \end{theorem}
 
-An algebraic ordinary differential equation (ODE) is a polynomial
-relation among the price and its derivatives, with strike-dependent
-rational coefficients. It can be nonlinear, such as
-\(K(C')^2+C C''=0\). Elementary functions and the normal CDF are
-differentially algebraic, and finite arithmetic and composition
-preserve that property \cite[\S3.2]{da}. The theorem therefore rules
-out a Black--Scholes-style formula built from those ingredients.
-The expectation above gives an exact integral representation, and
-numerical pricing remains available.
+For Black--Scholes, take \(Z_i=\log(a_i S_{t_i})\). Their covariance
+entries are \(\sigma^2\min(t_i,t_j)\). Independent increments over the
+successive fixing intervals give positive definiteness, and the final
+log-price has the largest variance. The same setup includes arbitrary
+positive weights by absorbing their logarithms into the means.
 
-For Black--Scholes, \(Z_i=\log(a_i S_{t_i})\) has covariance entries
-\(\sigma^2\min(t_i,t_j)\). Positive definiteness follows from the
-independent increments over the successive fixing intervals, and
-the last fixing has the unique largest marginal variance.
-The call and put differ by \(b(\E A-K)\).
-For a geometric average, \(\log A\) is Gaussian and the usual
-lognormal option formula is differentially algebraic in strike.
-The same is true with a single random fixing, including after a
-deterministic shift in the average on its nontrivial strike range.
+Elementary functions and the normal CDF are differentially algebraic.
+Finite arithmetic and composition preserve that property
+\cite[\S3.2]{da}, so the theorem excludes formulas built from these
+ingredients. The expectation still gives an exact integral
+representation. With one random fixing or a geometric average,
+the usual lognormal pricing formula applies
+on the nontrivial strike range.
 
-\subsection*{Proof roadmap}
-
-\begin{enumerate}
-\item \textbf{Turn price curvature into a density.}
-  Two strike derivatives recover the density of \(A\). On a log scale,
-  divide it by the Gaussian density of the final fixing
-  (Section~\ref{sec:density}).
-\item \textbf{Resolve the corrections to the last fixing.}
-  Conditional on a high final log price, the ratios of the earlier
-  prices to it are small. Their Gaussian moments give an expansion
-  of the normalized density to arbitrary finite order
-  (Section~\ref{sec:expansion}).
-\item \textbf{Use the corrections to test an ODE.}
-  An ODE would force a formal power series made from the highest-degree
-  coefficients to obey a growth bound. The Gaussian moments make its
-  coefficients grow faster than that bound (Section~\ref{sec:ode}).
-\end{enumerate}
-
-\section{From option prices to a normalized density}
+\newpage
+\section{Price curvature reveals the basket density}
 \label{sec:density}
 
-\subsection{Two strike derivatives give the density}
-
-If \(f_A\) is the density of \(A\), the call pays \(A-K\) only when
-\(A>K\). Moving \(K\) changes that payoff at rate \(-1\) on this event.
-The put has strike derivative \(b\,\mathbb P(A<K)\).
-Differentiating a second time gives
+Write \(f_A\) for the density of \(A\). Differentiating the call payoff
+in strike gives the digital payoff with a minus sign. The strike moves
+the threshold of this digital, so a second derivative gives the
+density. For \(K>0\),
 \begin{equation}\label{eq:strikecurvature}
  C'(K)=-b\,\mathbb P(A>K),\qquad C''(K)=P''(K)=b f_A(K).
 \end{equation}
-These identities hold once continuity of the density is established
-below. A hypothetical algebraic ODE for the price would thus imply
-an algebraic ODE for the density. A function satisfying a polynomial
-ODE has a finite-transcendence-degree field generated by all its
-derivatives, and the same is true of each derivative
-\cite[Lemma~3.4]{da}.
+For the second identity, use continuity of the density, established
+below, and \(C(K)-P(K)=b(\E A-K)\). These derivatives are analytic on
+the positive strike axis, as shown in Appendix~\ref{app:ode}.
 
-\subsection{Condition on the log-price gaps}
+\subsection{Measure earlier fixings relative to the final one}
 
-Write \(d=N-1\), \(m=\E Z_N\), and set
-\(X_i=Z_N-Z_i\) for \(1\leq i\leq d\). Let \(X\) have mean vector \(\mu\)
-and covariance matrix \(\Sigma\). Gaussian regression gives
-\[
- Z_N\mid X\ \sim\ \mathcal N\bigl(m+L(X-\mu),u\bigr),
- \qquad
- X\mid Z_N=m+t\ \sim\ \mathcal N(\mu+\kappa t,\Gamma).
-\]
-Here \(L\) is a row vector, \(u>0\), \(\Gamma\) is positive definite
-and \(\kappa_i=\Cov(X_i,Z_N)/V>0\).
-Indeed \(\Cov(Z_i,Z_N)<V\) by Cauchy--Schwarz and the variance
-assumption. The regression formulas give
-\(L\kappa=(V-u)/V\).
-
-Set \(Y=\log A\), let \(g\) be its density, and write
-\(H(t)=g(m+t)/\phi_V(t)\), with \(\phi_s\) the centered Gaussian
-density of variance \(s\) and \(\phi_\Gamma\) its multivariate version.
-Here \(t=\log K-m\) is centered log strike, while \(t_i\) denotes a
-fixing date. The change of variable gives \(f_A(K)=g(\log K)/K\).
-In a basket containing only \(e^{Z_N}\), the ratio \(H(t)\) is
-identically one. For a full arithmetic basket, \(H(t)-1\) measures
-the effect of adding the earlier terms on this density scale.
-
-\medskip
-\noindent
-\begin{tabular}{@{}lp{0.72\linewidth}@{}}
-\toprule
-Symbol & Meaning \\
-\midrule
-\(V\) & Variance of the final log component \(Z_N\) \\
-\(X_i\) & Gap \(Z_N-Z_i\), so the ratio of components is \(e^{-X_i}\) \\
-\(\kappa_i\) & Rise in the conditional mean of the gap per unit rise in \(Z_N\) \\
-\(\Gamma\) & Covariance of the gaps conditional on \(Z_N\) \\
-\(u\) & Variance of \(Z_N\) conditional on all the gaps \\
-\bottomrule
-\end{tabular}
-\medskip
-
-Put \(z(x)=\sum_{i=1}^{d}e^{-x_i}\) and
-\[
- B(t,x)=\frac{t-L(x-\mu)}u,\qquad
- F(B,z)=\exp\left(B\log(1+z)-\frac{\log^2(1+z)}{2u}\right).
-\]
-Since \(Y=Z_N+\log(1+z(X))\), the Gaussian density for \(Y\)
-conditional on \(X=x\) is the density for \(Z_N\) shifted by
-\(\log(1+z(x))\). Its ratio to the unshifted conditional density
-at \(m+t\) is \(F(B(t,x),z(x))\). By Bayes' formula the joint
-density of \(Z_N=m+t\) and \(X=x\), divided by \(\phi_V(t)\),
-is \(\phi_\Gamma(x-\mu-\kappa t)\). Combining the two gives
-\begin{equation}\label{eq:integral}
- H(t)=\int_{\R^d}\phi_\Gamma(x-\mu-\kappa t)
-                F(B(t,x),z(x))\,dx .
+Relabel the components so that \(Z_N\) has largest variance \(V\);
+it is the final fixing in Black--Scholes. Set \(m=\E Z_N\) and
+\(d=N-1\). The gap \(X_i=Z_N-Z_i\) gives the ratio \(e^{-X_i}\) of
+component \(i\) to component \(N\). Factoring out \(e^{Z_N}\) gives
+\begin{equation}\label{eq:basket}
+ z(x)=\sum_{i=1}^{d} e^{-x_i},\qquad
+ A=e^{Z_N}(1+z(X)),\qquad Y=\log A=Z_N+\log(1+z(X)).
 \end{equation}
-This holds for complex \(t\) as well. In the conditional integral for
-\(g(m+t)\), the integrand is an entire Gaussian density in \(t\) evaluated
-at a real shift, times the density of \(X\). On compact sets of complex
-\(t\) its modulus is bounded by an integrable constant times the density
-of \(X\). Thus \(g(m+t)\) and \(H(t)\) are entire.
 
-\section{The density corrections in the right tail}
+Write \(\mu=\E X\). Gaussian regression in the two directions gives
+\begin{equation}\label{eq:regression}
+ \begin{aligned}
+ X\mid Z_N=m+\delta &\sim\mathcal N(\mu+\kappa\delta,\Gamma),\\
+ Z_N\mid X=x &\sim\mathcal N(m+L(x-\mu),u).
+ \end{aligned}
+\end{equation}
+Here \(L\) is a row vector, \(u>0\), and \(\Gamma\) is positive
+definite. The slope
+\(\kappa_i=\Cov(X_i,Z_N)/V\) is positive because
+\(\Cov(Z_i,Z_N)\leq\sqrt{\Var(Z_i)V}<V\).
+The conditional mean gap increases at rate \(\kappa_i\). Under
+Black--Scholes, if \(T=t_N\), then
+\[
+ \kappa_i=1-\frac{t_i}{T},
+\]
+the fraction of the fixing horizon remaining after date \(t_i\).
+The penultimate fixing has the smallest positive slope.
+
+For real \(\delta\), the conditional mean of \(e^{-X_i}\) is
+\(\exp(-\mu_i-\kappa_i\delta+\Gamma_{ii}/2)\). It tends to zero as
+\(\delta\) grows. Thus the earlier components typically become small
+relative to the final one when the final log-price is high. The tail
+estimates below control the configurations where this picture fails.
+
+\subsection{Isolate the correction to the Gaussian baseline}
+
+Let \(g\) be the density of \(Y\) and let \(\phi_V\) be the centered
+Gaussian density of variance \(V\). In the centered log-strike
+coordinate \(\delta=\log K-m\), define
+\begin{equation}\label{eq:normalized}
+ f_A(K)=\frac{g(\log K)}{K},\qquad
+ H(\delta)=\frac{g(m+\delta)}{\phi_V(\delta)} .
+\end{equation}
+The first identity is the density change of variables, with Jacobian
+\(1/K\). The second divides out the density of the final log-price
+so that \(H\equiv1\) for a basket containing only \(e^{Z_N}\).
+
+Given \(X=x\), the log basket shifts the conditional Gaussian for
+\(Z_N\) by \(\log(1+z(x))\). At \(m+\delta\), the ratio of the shifted
+to the unshifted density is
+\[
+ F(B,z)=\exp\left(B\log(1+z)-\frac{\log^2(1+z)}{2u}\right),
+ \qquad B(\delta,x)=\frac{\delta-L(x-\mu)}u .
+\]
+In particular, \(F(B,0)=1\). By Bayes' formula the unshifted joint
+density of \((Z_N,X)\), divided by \(\phi_V(\delta)\), is the
+conditional gap density. Hence
+\begin{equation}\label{eq:integral}
+ H(\delta)=\int_{\R^d}
+ \underbrace{\phi_\Gamma(x-\mu-\kappa\delta)}_{\text{conditional gap density}}
+ \underbrace{F(B(\delta,x),z(x))}_{\text{density correction}}
+ \,dx .
+\end{equation}
+For real \(\delta\), this averages the density correction over possible
+gap vectors at \(Z_N=m+\delta\). Probabilities of gap regions are
+integrals of the density \(\phi_\Gamma\). The formula also extends to
+complex \(\delta\), and \(H\) is entire
+(Appendix~\ref{app:tail}).
+
+\section{The right tail separates the earlier fixings}
 \label{sec:expansion}
 
-The conditional mean gap \(\mu_i+\kappa_i t\) grows with log strike
-at a rate \(\kappa_i>0\). This suggests expanding \(F\) in the small
-ratios \(e^{-X_i}\). The expansion below also controls the rare region
-where one of these ratios is large.
+The conditional mean of each gap rises linearly in \(\delta\).
+Expanding \(F(B,z)\) in \(z\) and collecting powers of
+\(e^{-x_i}\) gives the decay rate \(k\cdot\kappa\) for a term with
+\(k_i\) factors from gap \(i\). Gaussian integration then gives a
+polynomial in \(\delta\) multiplying the exponential.
 
-\subsection{The expansion and its coefficients}
-
-Let \(\kappa_*=\min_i\kappa_i>0\). For any integer \(M\geq0\),
-uniformly as \(t\) tends to positive infinity in any fixed horizontal
-strip,
+\begin{lemma}[Finite tail expansion]\label{lem:expansion}
+Let \(\kappa_*=\min_i\kappa_i>0\). For any fixed integer \(M\geq0\),
+as \(\Ree\delta\to+\infty\) in a fixed horizontal strip,
 \begin{equation}\label{eq:expansion}
- H(t)=\sum_{|k|\leq M} e^{-(k\cdot\kappa)t}P_k(t)
- +O\!\left((1+|t|)^{M+1}e^{-(M+1)\kappa_*\Ree t}\right),
+ H(\delta)=\sum_{|k|\leq M} e^{-(k\cdot\kappa)\delta}P_k(\delta)
+   +O\!\left((1+|\delta|)^{M+1}e^{-(M+1)\kappa_*\Ree\delta}\right).
 \end{equation}
-where \(k\in\{0,1,\ldots\}^{d}\), \(|k|=\sum_i k_i\), and each \(P_k\)
-is a polynomial of degree at most \(|k|\). Each \(k_i\) counts how
-many factors \(e^{-X_i}\) occur in a term. The dot product
-\(k\cdot\kappa=\sum_i k_i\kappa_i\) is its decay rate and
-the term \(k=0\) gives \(P_0=1\). The coefficient of
-\(t^{|k|}\) is
+Here \(k\in\N^d\), \(|k|=\sum_i k_i\), and \(\deg P_k\leq |k|\)
+with \(P_0=1\). The coefficient of \(\delta^{|k|}\) is
 \begin{equation}\label{eq:top}
- p_k=\frac{\exp\!\left(-k\cdot\mu+k^\top\Gamma k/2\right)}
-                  {V^{|k|}\prod_i k_i!}.
+ p_k=\frac{\exp(-k\cdot\mu+k^\top\Gamma k/2)}
+            {V^{|k|}\prod_i k_i!}.
 \end{equation}
-Appendix~\ref{app:coefficients} gives a second derivation and a formula
-for the entire polynomial \(P_k\).
+Every fixed derivative of the remainder has the same bound up to
+its constant.
+\end{lemma}
 
-Each estimate fixes \(M\) and sends \(t\) to infinity. Later we study
-the growth of the coefficients as the index increases. The
-asymptotic expansion requires only finite truncations.
+The proof in Appendix~\ref{app:tail} uses three regions, shown in
+Figure~\ref{fig:regions}. On typical large gaps, \(z\) is uniformly
+small and Taylor's formula applies. On atypical nonnegative gaps,
+the log shift is bounded and a tilted Gaussian tail absorbs the
+size of the integrand. If some gap is negative, an earlier
+component is largest. Factoring it out gives a bounded shift, and
+its smaller variance gives faster Gaussian decay. These estimates
+control the full integral and allow differentiation by Cauchy's
+formula. Each estimate uses a fixed finite truncation.
 
-\begin{proof}[Proof of the expansion]
-\textbf{Compute the coefficients.}
-The coefficient \(Q_j(B)=[z^j]F(B,z)\) is a polynomial in \(B\)
-of degree \(j\) and leading coefficient \(1/j!\). Indeed only the
-\(j\)-th term of \(\exp(B\log(1+z))\) can give \(B^jz^j\).
-Expanding \(z(x)^j\) gives the multinomial factor
-\(j!/\prod_i k_i!\) for \(|k|=j\).
-Termwise integration of this finite expansion against the shifted
-Gaussian gives
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.46\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/tail-regions.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}
+\small
+\textbf{1. Typical large gaps.} Each \(x_i\geq\kappa_i a/2\) and
+\(\lVert x\rVert\leq Ca\). Taylor-expand the density correction.
+
+\textbf{2. Atypical nonnegative gaps.} The final component is
+largest. Control the correction and the Gaussian mass together.
+
+\textbf{3. Earlier component is largest.} Some \(x_i<0\).
+Recenter on a largest earlier component, whose variance is smaller.
+\end{minipage}
+\caption{Schematic slice with two gaps, scaled by \(a=\Ree\delta>0\).
+The blue arc is \(\lVert x\rVert=Ca\) and the dot marks \(\kappa\),
+the limiting conditional mean in these scaled coordinates.}
+\label{fig:regions}
+\end{figure}
+
+\section{An ODE would force a bound on the tail coefficients}
+\label{sec:ode}
+
+Suppose that either price satisfies an algebraic ODE on an open
+positive-strike interval. Differential algebraicity passes to its
+second derivative and therefore to \(H\) by
+\eqref{eq:strikecurvature}--\eqref{eq:normalized}. Clearing
+denominators and using that \(H\) is entire gives an identity
+\(R(\delta,H,H',\ldots,H^{(q)})=0\) on \(\C\) with \(R\ne0\)
+(Appendix~\ref{app:ode}).
+
+The differentiated tail expansions separate the coefficients of
+this identity by exponential rate. At a fixed rate, a nonzero
+polynomial in \(\delta\) cannot be canceled by faster exponentials.
+For a term of rate \(\lambda=k\cdot\kappa\), its degree is at most
+\(|k|\leq\lambda/\kappa_*\). Only the slowest gaps can reach equality
+in the second bound. At each rate \(j\kappa_*\), the highest possible
+power of \(\delta\) therefore isolates the coefficients built from
+those gaps.
+
+\begin{lemma}[Extraction of a formal ODE]\label{lem:extraction}
+Put \(I_*=\{i:\kappa_i=\kappa_*\}\) and define
 \[
- \int \phi_\Gamma(x-\mu-\kappa t)e^{-k\cdot x}Q_j(B(t,x))\,dx
- =
- e^{-k\cdot(\mu+\kappa t)+k^\top\Gamma k/2}
- \E\,Q_j\left(\frac{t}{V}+\frac{L\Gamma k-LG}{u}\right).
+ S(w)=\sum_{j\geq0}s_j w^j,\qquad
+ s_j=\sum_{\substack{|k|=j\\ \operatorname{supp}k\subset I_*}}p_k.
 \]
-Here \(G\sim\mathcal N(0,\Gamma)\).
-For real \(t\), multiplying the Gaussian by \(e^{-k\cdot x}\)
-shifts its mean from \(\mu+\kappa t\) to \(\mu+\kappa t-\Gamma k\)
-and gives the prefactor on the right. Substituting the shifted
-random variable into \(B\) and using \(1-L\kappa=u/V\) gives the
-displayed argument of \(Q_j\). Both sides are entire in \(t\).
-The coefficient of \(t^j\) in the expectation is \(1/(j!V^j)\).
-The multinomial factor then gives \eqref{eq:top}.
+If \(R(\delta,H,H',\ldots,H^{(q)})=0\) is a nonzero polynomial
+relation, let \(R_D\ne0\) be its coefficient at the highest power
+\(\delta^D\). Then
+\begin{equation}\label{eq:formal}
+ R_D\bigl(S,\mathcal E S,\ldots,\mathcal E^q S\bigr)=0,
+ \qquad \mathcal E=-\kappa_* w\partial_w .
+\end{equation}
+This is a nonzero differential equation over \(\C(w)\).
+\end{lemma}
 
-\medskip
-\noindent\textbf{Bound the Taylor error where the ratios are small.}
-It remains to justify substituting the finite expansion into
-\eqref{eq:integral}. Write \(a=\Ree t\).
-Choose \(C>1+2|\kappa|\) and restrict first to
-\(x_i\geq\kappa_i a/2\) for every \(i\) and \(|x|\leq Ca\).
-There \((1+|B|)z(x)\) tends uniformly to zero. Taylor's formula
-on the circle \(|z|=\epsilon/(1+|B|)\), with a small fixed
-\(\epsilon>0\), bounds the error after order \(M\) by
-\(C_M(1+|B|)^{M+1}z(x)^{M+1}\), since \(F\) is uniformly bounded
-on that circle. On this region the error bound integrates to the
-remainder in \eqref{eq:expansion}: expand \(z(x)^{M+1}\) and use
-the Gaussian tilt for each term. In a bounded strip, the absolute
-value of the complex Gaussian is bounded by a constant times the
-Gaussian centered at \(\mu+\kappa a\).
+Appendix~\ref{app:ode} proves the lemma. The factor
+\(-j\kappa_*\) from differentiating the exponential at rate
+\(j\kappa_*\) is exactly the action of \(\mathcal E\) on \(w^j\).
+In Black--Scholes, the slow series uses just the penultimate gap.
+Its conditional variance is
+\(\sigma^2 t_{N-1}(1-t_{N-1}/T)>0\).
 
-\medskip
-\noindent\textbf{Bound the atypical gaps where the last fixing is largest.}
-On the complementary region with all \(x_i\geq0\), the quantity
-\(\log(1+z(x))\) is bounded by \(\log N\). The modulus of \(F\) is
-bounded by \(\exp(C_1(1+a+|x|))\), and either a coordinate is
-below half its asymptotic mean or \(|x|>C a\). Bound the exponential
-in \(|x|\) by a finite sum of exponentials of fixed linear forms,
-using \(|x|\leq\sum_i |x_i|\) and splitting
-into coordinate sign regions. Each resulting Gaussian tilt shifts
-the mean by a bounded amount. The excluded region remains at
-distance of order \(a\), so integration gives
-\(O(e^{-c a^2})\) for some \(c>0\).
+For every \(i\in I_*\), all the \(p_k\) are positive. The term
+\(k=j e_i\) alone gives
+\begin{equation}\label{eq:lower}
+ s_j\geq
+ \frac{\exp(-j\mu_i+j^2\Gamma_{ii}/2)}{V^j j!}.
+\end{equation}
+The logarithm of this lower bound is
+\(\Gamma_{ii}j^2/2+O(j\log j)\). The quadratic term comes from
+the exponential moment of the conditional Gaussian gap.
+Since \(\Gamma_{ii}>0\), the formal series has radius of
+convergence zero, and \(s_0=1\).
 
-\medskip
-\noindent\textbf{Bound the region where an earlier fixing is largest.}
-On the region with some \(x_i<0\), partition according to a minimum
-coordinate \(x_i\). There \(Y=Z_i+\ell_i(x)\) with
-\(0\leq\ell_i(x)=x_i+\log(1+z(x))\leq\log N\).
-The conditional variance of \(Z_i\) given \(X\) is also \(u\);
-write \(m_i(x)\) for its conditional mean.
-For fixed \(\delta>0\), the conditional density at \(m+t\) is
-bounded in absolute value by
-\(C_\delta\phi_{u+\delta}(m+a-m_i(x))\), using the bounded shift
-\(\ell_i\) and the bounded imaginary part of \(t\). After integrating
-over \(X\) without restriction, this bound is a Gaussian of
-variance \(\Var(Z_i)+\delta\). Choose \(\delta\) so small that all
-these variances are below \(V\). Dividing by \(|\phi_V(t)|\)
-shows this part of \(H\) is also \(O(e^{-c' a^2})\).
-Finally, the finitely many Taylor integrals over either excluded
-region are exponentially smaller than the remainder, by Gaussian
-tilting with the fixed \(k\) and the same tail bounds for \(X\).
-This completes the proof.
-\end{proof}
+Maillet's theorem gives the opposing bound. A formal solution
+with nonzero constant coefficient and zero radius of convergence
+to a nonzero algebraic ODE with polynomial coefficients has
+\(|s_j|\leq C_0 A_0^j(j!)^s\) for some \(C_0,A_0>0\) and finite
+\(s\), including at a singular expansion point
+\cite[p.~488]{maillet}\cite{malgrange}.
+After expressing \(\mathcal E\) in ordinary derivatives,
+\eqref{eq:formal} meets these hypotheses. The logarithm of the
+Maillet bound grows only as \(O(j\log j)\), contradicting
+\eqref{eq:lower}. This proves Theorem~\ref{thm:asian}.
 
-The expansion \eqref{eq:expansion} can be differentiated term by term
-at any fixed order. The derivative of the remainder has the same
-bound up to its constant. Apply Cauchy's estimates on a circle of
-fixed radius using a slightly wider strip. This estimate is needed
-when the candidate ODE involves derivatives.
+\section{A two-fixing example}
 
-\subsection{Worked example with two fixings}
-\label{sec:example}
-
-Take \(A=\frac32 e^{W_1}+e^{W_2}\) with a standard Brownian motion
-\(W\). This is a fixed model example in dimensionless price units.
-With \(Z_1=\log(3/2)+W_1\) and \(Z_2=W_2\), the gap is
-\(X=W_2-W_1-\log(3/2)\). The regression of \(W_2-W_1\) on
-\(W_2\) has slope \(1/2\), and the residual variance is \(1/2\).
-Thus
+Let \(A=\tfrac32 e^{W_1}+e^{W_2}\) with a standard Brownian motion
+\(W\). The gap \(X=W_2-W_1-\log(3/2)\) has conditional mean
+\(-\log(3/2)+\delta/2\) given \(W_2=\delta\), and conditional
+variance \(1/2\). Thus \(m=0\), \(V=2\), and \(\kappa_*=1/2\).
+Writing \(T_j(\delta)=e^{-j\delta/2}P_j(\delta)\), the coefficient
+formula \eqref{eq:fullcoefficient} gives
 \[
- m=0,\qquad V=2,\qquad \mu=-\log(3/2),\qquad
- \kappa_*=\tfrac12,\qquad \Gamma=\tfrac12 .
+ \begin{aligned}
+ T_1(\delta)&=\tfrac32 e^{1/4-\delta/2}\frac{\delta+1}{2},\\
+ T_2(\delta)&=\frac{(3/2)^2}{2}\,e^{1-\delta}
+             \left[\frac{\delta+2}{2}\frac{\delta}{2}-\frac12\right].
+ \end{aligned}
 \]
-For the single gap let \(T_j(t)=e^{-jt/2}P_j(t)\).
-Equation~\eqref{eq:fullcoefficient} gives the first two corrections.
-\begin{align*}
- T_1(t)&=\tfrac32 e^{1/4-t/2}\left(\tfrac{t+1}{2}\right),\\
- T_2(t)&=\tfrac{(3/2)^2}{2}\,e^{1-t}
-              \left[\left(\tfrac{t+2}{2}\right)
-                    \left(\tfrac{t+2}{2}-1\right)-\tfrac12\right].
-\end{align*}
-The first correction is a linear polynomial times \(e^{-t/2}\).
-The second is a quadratic polynomial times \(e^{-t}\).
-Set \(H_0=1\), \(H_1=1+T_1\), and \(H_2=1+T_1+T_2\).
-Figure~\ref{fig:tail} compares these truncations with quadrature of
-the conditional Gaussian density.
+Figure~\ref{fig:tail} shows the Gaussian baseline and the effect of
+adding these two terms successively. In the slow series,
+\[
+ s_j=(3/4)^j e^{j^2/4}/j!.
+\]
+Figure~\ref{fig:growth} compares its growth with representative
+factorial powers. Dividing by \(\log(j!)\) puts each fixed
+factorial power on a horizontal line, while the quadratic term
+drives the curve to infinity.
 
-\begin{figure}[!htbp]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/two-fixing-tail.pdf}
-\caption{Two-fixing example. The normalized density approaches the
-last-fixing baseline of one as log strike rises. On the right, the
-logarithmic error scale shows that including each correction makes the
-remaining error decay faster in this range.}
+\caption{The normalized density approaches the final-fixing baseline of
+one. The right panel compares absolute errors after the baseline
+(\(M=0\)) and the first two corrections (\(M=1,2\)).}
 \label{fig:tail}
 \end{figure}
 
-\section{Why the tail corrections rule out an algebraic ODE}
-\label{sec:ode}
-
-\subsection{Each exponential rate must cancel}
-
-Suppose \(H\) satisfies \(R(t,H,H',\ldots,H^{(q)})=0\) on a real
-interval, where \(R\) is a nonzero polynomial after clearing
-denominators. The identity extends to the entire plane.
-Substitution of \eqref{eq:expansion} gives, at each exponential
-order \(e^{-\lambda t}\), an identically zero polynomial coefficient
-in \(t\). To see this, the orders form the locally finite set
-\(\{\kappa\cdot k:k\in\{0,1,\ldots\}^{d}\}\), because
-\(\kappa_*>0\). For any chosen cutoff in rate, take \(M\) large
-enough that \((M+1)\kappa_*\) exceeds it. Multiplication by
-polynomials in \(t\) in the ODE leaves the remainder exponentially
-smaller than the terms at the cutoff. The expansions also bound
-\(H\) and its fixed-order derivatives along the positive real axis,
-so substituting into products preserves that error comparison.
-A first nonzero
-polynomial coefficient could not be canceled by the later
-exponential orders along the positive real axis. Indeed, divide
-by the exponential at the first nonzero rate. The polynomial left
-at that rate would have to tend to zero.
-
-\subsection{Take the highest degree at each multiple of the slowest rate}
-
-Let \(D\) be the highest degree in \(t\) among the coefficient
-polynomials of \(R\), and \(R_D\ne0\) its coefficient of \(t^D\).
-Each contribution from \(P_k(t)e^{-(k\cdot\kappa)t}\) has
-degree at most \(|k|\leq(k\cdot\kappa)/\kappa_*\) in \(t\).
-Equality in the second inequality holds exactly when \(k\)
-is supported on \(I=\{i:\kappa_i=\kappa_*\}\).
-A derivative at exponential order \(\lambda\) multiplies the
-coefficient of the highest allowed degree by \(-\lambda\).
-This also holds for order zero, whose coefficient in \(H\) is
-the constant \(1\).
-
-For instance, on a three-fixing grid with gap rates \(1/3\) and
-\(2/3\), an \(e^{-2t/3}\) term can come from the second power
-of the slower ratio or the first power of the faster one.
-Only the second power can carry a quadratic coefficient in \(t\).
-The same degree comparison works when several factors are multiplied
-in a monomial of \(R\), because the rates and polynomial degrees add.
-
-At each \(\lambda=m'\kappa_*\) take the coefficient of
-\(t^{D+m'}\) of the vanishing polynomial at that exponential
-order. Terms from lower-degree coefficients of \(R\), or from
-a \(k\) using an index outside \(I\), have insufficient degree
-to contribute. The resulting identities are precisely the
-coefficients of the formal equation
-\begin{equation}\label{eq:formal}
- R_D\bigl(S,-\kappa_* w\partial_w S,\ldots,
-                  (-\kappa_* w\partial_w)^q S\bigr)=0,\qquad
- S(w)=\sum_{j\geq0}w^j
-          \sum_{\substack{|k|=j\\ \operatorname{supp}k\subset I}}p_k .
-\end{equation}
-Here \(w^j\) records rate \(j\kappa_*\) and the associated degree
-\(j\) in the factors from \(H\). Multiplication adds the indices
-and \(w\partial_w\) multiplies the coefficient of \(w^j\) by \(j\).
-This accounts for both the products and the derivatives in
-\eqref{eq:formal}.
-
-For example, consider the candidate equation \(t H'+H^2-1=0\)
-in the two-fixing case. Here \(D=1\). At rate \(\kappa_*\),
-the term \(t H'\) has a \(t^2\) coefficient of
-\(-\kappa_*p_1\), while \(H^2-1\) has degree at most one.
-The \(t^2\) coefficient cannot cancel. For this choice of equation,
-\eqref{eq:formal} makes the same test by requiring
-\(-\kappa_*w\partial_w S=0\).
-
-For the Asian option, \(\kappa_i=1-t_i/t_N\), so \(I=\{N-1\}\).
-Conditioning the penultimate Brownian value on the final one gives
-\(\Gamma_{N-1,N-1}=\sigma^2 t_{N-1}(1-t_{N-1}/t_N)>0\).
-Thus even on an irregular grid the last two fixings alone determine \(S\).
-
-\subsection{The coefficient growth contradicts Maillet's theorem}
-
-The equation is nonzero as a differential polynomial over \(\C(w)\).
-The iterates of the Euler operator have a triangular change of
-variables from ordinary derivatives, with nonzero diagonal entries
-\((-\kappa_* w)^j\).
-In ordinary derivatives its coefficients are polynomials in \(w\).
-All \(p_k\) are positive. Choose any \(i\in I\) and retain only
-the term \(k=j e_i\) in the \(j\)-th coefficient of \(S\).
-Equation~\eqref{eq:top} bounds that coefficient below by
-\[
- \frac{\exp(-j\mu_i+j^2\Gamma_{ii}/2)}{V^j j!}.
-\]
-Since \(\Gamma_{ii}>0\), the logarithm of this lower bound is
-\(\Gamma_{ii}j^2/2+O(j\log j)\). In particular \(S\) has radius
-of convergence zero and constant coefficient \(1\). These are exactly
-the series hypotheses in Maillet's theorem \cite[p.~488]{maillet}
-for polynomial differential equations, including equations singular
-at the expansion point. It gives a bound \(C A^j(j!)^s\) for some
-finite \(s\) and positive \(C,A\) (see also \cite{malgrange}).
-Its logarithm is \(O(j\log j)\), a contradiction. Therefore \(H\)
-is differentially transcendental on every real interval.
-
-In the two-fixing example, the coefficient of \(w^j\) in \(S\) is
-\(s_j=(3/4)^j e^{j^2/4}/j!\). Figure~\ref{fig:growth} compares it
-with a few factorial powers. Dividing by \(\log(j!)\) turns a
-factorial power \((j!)^s\) into the horizontal line \(s\).
-An extra prefactor \(CA^j\) changes that height by a term tending
-to zero. The quadratic term \(j^2/4\) makes the curve increase
-without bound, as the proof above shows analytically.
-
-\begin{figure}[!htbp]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.87\linewidth]{figures/coefficient-growth.pdf}
-\caption{Formal series coefficients for the same two-fixing example.
-The horizontal lines are representative factorial powers. Maillet
-allows any fixed finite exponent, so the contradiction uses the
-divergence of the normalized growth to infinity.}
+\includegraphics[width=0.88\linewidth]{figures/coefficient-growth.pdf}
+\caption{Coefficient growth in the same example. A bound by
+\(C_0 A_0^j(j!)^s\) gives a bounded ratio on this scale for every
+fixed \(s\). The curve grows without bound by \eqref{eq:lower}.}
 \label{fig:growth}
 \end{figure}
 
-\subsection{Return to the strike}
-The density \(f_A(K)=g(\log K)/K\) is continuous on \(K>0\).
-Both \(C''(K)\) and \(P''(K)\) equal \(b f_A(K)\).
-Differential algebraicity of either price on an interval would
-pass to its second derivative, and then to
-\(H(t)=e^{m+t} f_A(e^{m+t})/\phi_V(t)\) on the corresponding
-log-strike interval. Here \(f_A\) is real analytic, hence so are
-the prices by twice integrating locally. We use closure of
-differentially algebraic germs under differentiation, field operations
-and composition with the exponential \cite[\S3.2]{da}.
-The contradiction proves Theorem~\ref{thm:asian}.
+\FloatBarrier
+\section{Scope, prior work and formal verification}
 
-\section{Prior work and scope}
+Known right-tail results identify dominance by the largest marginal
+variance \cite{asmussen,gao,gulisashvili,pirjol}. Gao, Xu and Ye give
+the leading density equivalent for two components \cite[Theorem~2.4]{gao}.
+The present proof uses corrections to arbitrary finite order, with
+derivative bounds, to rule out an algebraic ODE in strike.
 
-Known right-tail results identify dominance by the largest
-marginal variance and give asymptotic equivalents for lognormal
-sums \cite{asmussen,gao,gulisashvili,pirjol}. In the two-component
-case, Gao, Xu and Ye give the leading right-tail density equivalent
-\cite[Theorem~2.4]{gao}. The present proof uses the corrections to
-arbitrary finite order, together with bounds on their derivatives,
-to obtain an ODE obstruction for the price in strike.
+Gerhold studies linear ODEs for Black--Scholes implied volatility
+\cite{gerhold}. Reddel, Sukkar and Shublaq study differential
+transcendence of the American put in time to maturity
+\cite{americanput}. Continuous sampling and Gaussian baskets with a
+tied largest marginal variance are outside the theorem's scope.
 
-Gerhold proves that Black--Scholes implied volatility is not
-\(D\)-finite \cite{gerhold}. Reddel, Sukkar and Shublaq study
-differential transcendence of the American put in time to maturity
-\cite{americanput}. Continuous sampling and baskets with a tied
-largest marginal variance are outside the scope of the present theorem.
-
-A companion project in Lean 4.36 checks the full Black--Scholes
-specialization of Theorem~\ref{thm:asian} for the discounted call and
-put expectations. It proves the analytic tail estimates and the
-Gevrey bound used in the formal argument.
 The \href{https://github.com/aesadchikov/arithmetic-asian-transcendence}
-{companion repository} contains the Lean source.
+{Lean 4.36 companion} verifies the full Black--Scholes specialization,
+including the tail estimates and Gevrey bound. The audit of
+\texttt{AsianOption.discreteAsian} reports \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. The general
+Gaussian-basket result is proved here.
 
-\subsection*{Acknowledgments}
-AI tools assisted with the proof and manuscript.
+\textit{Acknowledgments.} AI tools assisted with the proof and manuscript.
 
+\clearpage
 \appendix
+
+\section{Uniform bounds for the tail expansion}
+\label{app:tail}
+
+Fix \(M\geq0\) and a strip \(|\Im\delta|\leq h\). Write
+\(a=\Ree\delta\). Constants may depend on the Gaussian model,
+\(M\), and \(h\) and are uniform in the strip for large \(a\).
+For a centered Gaussian of covariance \(\Gamma\), complex
+translation gives the bound
+\begin{equation}\label{eq:complex-gaussian}
+ |\phi_\Gamma(x-\mu-\kappa\delta)|
+ \leq e^{h^2\kappa^\top\Gamma^{-1}\kappa/2}
+      \phi_\Gamma(x-\mu-\kappa a).
+\end{equation}
+This follows by taking the real part of the quadratic form in
+the exponent. For analyticity, use the conditional integral for
+\(g(m+\delta)\) in \eqref{eq:regression} with the real shift
+\(\log(1+z(x))\). On compact subsets of \(\C\) the modulus of its
+Gaussian kernel is bounded by \((2\pi u)^{-1/2}
+e^{(\Im\delta)^2/(2u)}\), independently of \(x\).
+Integration against the law of \(X\) therefore gives an entire
+function. Since \(\phi_V\) is entire and never zero, \(H\) is
+entire as well. This justifies \eqref{eq:integral} by analytic
+continuation, or by the Gaussian density identities directly.
+
+\subsection{Integrate the Taylor coefficients}
+
+Let \(Q_j(B)=[z^j]F(B,z)\). The coefficient is a polynomial
+of degree \(j\) in \(B\) with leading coefficient \(1/j!\),
+since the \(j\)-th term of \(\exp(B\log(1+z))\) is the
+only source of \(B^j z^j\).
+The multinomial coefficient of \(e^{-k\cdot x}\) in \(z(x)^j\)
+is \(j!/\prod_i k_i!\). Completing the square gives, for
+\(j=|k|\) and \(G\sim\mathcal N(0,\Gamma)\),
+\begin{multline}\label{eq:tilt}
+ \int_{\R^d} \phi_\Gamma(x-\mu-\kappa\delta)
+     e^{-k\cdot x}Q_j(B(\delta,x))\,dx\\
+ =e^{-k\cdot(\mu+\kappa\delta)+k^\top\Gamma k/2}
+   \E Q_j\left(\frac{\delta}{V}+\frac{L\Gamma k-LG}{u}\right).
+\end{multline}
+For real \(\delta\), the tilt shifts the mean to
+\(\mu+\kappa\delta-\Gamma k\). The regression identity
+\(L\kappa=(V-u)/V\) follows from
+\(\Cov(L(X-\mu),Z_N)=\Var(L(X-\mu))=V-u\).
+Substitution gives the argument of \(Q_j\) on the right.
+Both sides of \eqref{eq:tilt} are entire by Gaussian integrability
+on compact sets, so the equality holds for all \(\delta\).
+Multiplying by the multinomial factor gives
+\(e^{-(k\cdot\kappa)\delta}P_k(\delta)\) with the top coefficient
+in \eqref{eq:top}.
+
+\subsection{Typical large gaps: control the integrated Taylor error}
+
+Take \(C>1+2\lVert\kappa\rVert\) and set
+\[
+ \mathcal T_a=\{x:x_i\geq\kappa_i a/2\ \text{for all }i,\
+                        \lVert x\rVert\leq Ca\}.
+\]
+On \(\mathcal T_a\), \(1+|B(\delta,x)|\leq c_1(1+a)\) and
+\(z(x)\leq d e^{-\kappa_*a/2}\). In particular
+\((1+|B|)z(x)\to0\) uniformly. For fixed small
+\(\epsilon\in(0,1/4)\), take \(\rho=\epsilon/(1+|B|)\).
+The principal logarithm satisfies \(|\log(1+z)|\leq2|z|\)
+on \(|z|\leq\rho\). Hence \(F\) is bounded there by a constant
+depending only on \(u,\epsilon\). Cauchy's coefficient bound
+and the geometric series give, for \(0\leq z\leq\rho/2\),
+\[
+ \left|F(B,z)-\sum_{j=0}^M Q_j(B)z^j\right|
+ \leq c_2(1+|B|)^{M+1}z^{M+1}.
+\]
+The condition \(z(x)\leq\rho/2\) holds throughout \(\mathcal T_a\)
+for large \(a\). By \eqref{eq:complex-gaussian}, the integrated
+remainder there is bounded by a constant times \((1+a)^{M+1}\)
+times the full Gaussian moment of \(z(x)^{M+1}\) at mean
+\(\mu+\kappa a\). Expanding the power gives finitely many
+moments \(e^{-k\cdot(\mu+\kappa a)+k^\top\Gamma k/2}\) with
+\(|k|=M+1\). Each \(k\cdot\kappa\geq(M+1)\kappa_*\).
+This gives the remainder order in \eqref{eq:expansion}.
+
+\subsection{Atypical nonnegative gaps: tilt the Gaussian bound}
+
+When all \(x_i\geq0\), the log shift lies in \([0,\log N]\).
+It follows that \(|F(B(\delta,x),z(x))|\leq
+e^{c_3(1+a+\lVert x\rVert)}\).
+Using \(\lVert x\rVert\leq\sum_i |x_i|\), the factor
+\(e^{c_3\lVert x\rVert}\) is bounded by
+\(\sum_{\eta\in\{-1,1\}^d} e^{c_3\eta\cdot x}\).
+After \eqref{eq:complex-gaussian}, each resulting Gaussian
+tilt has mean \(\kappa a+\mu+\Gamma c_3\eta\) and an outside
+factor at most \(e^{c_4(1+a)}\).
+
+For any fixed vector \(v\), the complement \(\mathcal T_a^c\)
+lies at distance at least \(c_5 a\) from \(\kappa a+v\) for
+large \(a\). Indeed, either some \(x_i<\kappa_i a/2\), or
+\(\lVert x\rVert>Ca\). Both conditions give a linear lower
+bound on \(\lVert x-\kappa a-v\rVert\). A centered Gaussian
+\(G\) has \(\E e^{\theta\lVert G\rVert^2}<\infty\) for some
+\(\theta>0\), so its probability beyond distance \(c_5 a\)
+is \(O(e^{-\theta c_5^2 a^2})\). This absorbs the linear
+exponential outside factor. The integral of the original
+integrand over the atypical nonnegative gaps is \(O(e^{-c_6 a^2})\)
+for some \(c_6>0\).
+
+\subsection{Earlier component is largest: use its smaller variance}
+
+If some gap is negative, partition the domain by an index
+\(i\) of a minimum gap, assigning ties to the smallest index.
+On that piece \(Z_i\) is a largest component and
+\[
+ Y=Z_i+\ell_i(x),\qquad
+ \ell_i(x)=x_i+\log(1+z(x))\in[0,\log N].
+\]
+The conditional law of \(Z_i\) given \(X=x\) has variance
+\(u\), since \(Z_i=Z_N-X_i\). Denote its conditional mean by
+\(m_i(x)\). Fix \(\eta>0\) with \(\Var(Z_i)+\eta<V\) for
+every \(i<N\). For any real \(y\) and shift \(|\ell|\leq\log N\),
+\[
+ \frac{(y-\ell)^2}{u}\geq
+ \frac{y^2}{u+\eta}-\frac{\ell^2}{\eta}.
+\]
+With \(y=m+a-m_i(x)\) this bounds the modulus of the
+conditional density of \(Y\) at \(m+\delta\) by a constant
+times \(\phi_{u+\eta}(m+a-m_i(x))\). The constant absorbs
+the bounded imaginary part of \(\delta\). Integrate this
+positive bound over the full law of \(X\). The result is a
+constant times the density at \(m+a\) of
+\(m_i(X)+\mathcal N(0,u+\eta)\), with the added Gaussian
+independent. Its mean is \(\E Z_i\) and its variance is
+\(\Var(Z_i)+\eta\) by the total-variance identity.
+Dividing by \(|\phi_V(\delta)|\) therefore gives
+\(O(e^{-c_7 a^2})\) for some \(c_7>0\). Summing over the
+finitely many earlier components preserves that form of bound.
+
+\subsection{Extend the Taylor integrals and differentiate the remainder}
+
+For fixed \(k\), the modulus of the corresponding Taylor
+integrand on \(\mathcal T_a^c\) is bounded, after
+\eqref{eq:complex-gaussian} and tilting by \(-k\), by a
+Gaussian with mean \(\mu+\kappa a-\Gamma k\), multiplied by
+a polynomial bound in \(1+a+\lVert x\rVert\) and an outside
+factor \(e^{-k\cdot(\mu+\kappa a)+k^\top\Gamma k/2}\).
+Cauchy--Schwarz bounds the integral of the polynomial over
+\(\mathcal T_a^c\) by its Gaussian second moment to the power
+\(1/2\) times the square root of the Gaussian tail probability.
+The first factor grows at most polynomially in \(a\), and the
+second decays as \(O(e^{-c_8 a^2})\) by the distance argument
+above. Thus replacing the typical region by the full domain
+in each Taylor integral changes it by \(O(e^{-c_9 a^2})\).
+Together with \eqref{eq:tilt} and the three region estimates
+this proves \eqref{eq:expansion}.
+
+The remainder is entire. For a fixed derivative order \(r\),
+apply Cauchy's estimate on the unit circle about \(\delta\)
+using the bound in the strip of width \(h+1\). The real part
+changes by at most one on this circle, so the differentiated
+bound differs by only a constant, which may depend on \(r\).
+This completes Lemma~\ref{lem:expansion}.
+
+\section{From a price ODE to the formal series}
+\label{app:ode}
+
+\subsection{Transfer the relation to the normalized density}
+
+Since \(g\) is entire, \(f_A(K)=g(\log K)/K\) is real analytic
+on \(K>0\). Equation~\eqref{eq:strikecurvature} implies
+analyticity of the prices by integrating \(b f_A\) locally
+twice. If either price satisfies an algebraic ODE in \(K\)
+on an open interval, choose an interior point away from the
+finitely many poles of its coefficients. Its analytic germ
+there is differentially algebraic over \(\C(K)\).
+That property passes to the second derivative by the
+finite-transcendence-degree characterization
+\cite[Lemma~3.4]{da}, and hence to \(f_A\) by
+\eqref{eq:strikecurvature}. The substitution
+\(K=e^{m+\delta}\) and multiplication by
+\(e^{m+\delta}/\phi_V(\delta)\) give
+\[
+ H(\delta)=\frac{e^{m+\delta}}{\phi_V(\delta)}
+                   f_A(e^{m+\delta}).
+\]
+The exponential and the Gaussian factor are differentially
+algebraic, and composition and field operations on analytic
+germs preserve differential algebraicity \cite[\S3.2]{da}.
+Thus \(H\) satisfies a nonzero relation with coefficients in
+\(\C(\delta)\) on a log-strike interval. Clearing denominators
+yields \(R(\delta,H,\ldots,H^{(q)})=0\) with \(R\ne0\).
+The left side is entire, so the identity holds on all of \(\C\).
+
+\subsection{Separate the coefficients by exponential rate}
+
+Fix a rate cutoff \(\Lambda\geq0\). Choose \(M\) so large
+that \((M+1)\kappa_*>\Lambda\). By
+Lemma~\ref{lem:expansion}, each jet of \(H\) through order \(q\)
+has a finite polynomial-exponential approximation and an
+error \(O((1+\delta)^{M+1}e^{-(M+1)\kappa_*\delta})\)
+along the positive real axis. The jets and the approximations
+are bounded there, since the nonconstant terms decay
+exponentially and \(P_0=1\). Expanding the difference of each
+product of jets and its approximation leaves at least one
+error factor. Multiplication by the polynomial coefficients
+of \(R\) therefore leaves a remainder \(o(e^{-\Lambda\delta})\).
+The finitely many terms with rates above \(\Lambda\) have the
+same negligible order.
+
+For a fixed \(\Lambda\) there are only finitely many indices
+with \(k\cdot\kappa\leq\Lambda\), since
+\(|k|\leq\Lambda/\kappa_*\). Products just add the indices.
+Consequently the finite approximation to \(R\) at rates
+\(\lambda\leq\Lambda\) gives
+\[
+ \sum_{\lambda\leq\Lambda} e^{-\lambda\delta} B_\lambda(\delta)
+        =o(e^{-\Lambda\delta})
+\]
+with polynomial coefficients \(B_\lambda\). If a coefficient
+were nonzero, divide by the exponential of its smallest
+nonzero rate. Faster terms tend to zero, forcing that
+nonzero polynomial to tend to zero. This is impossible.
+As \(\Lambda\) was arbitrary, every \(B_\lambda\) vanishes.
+
+\subsection{Project onto the highest degree at the slow rate}
+
+Write \(R=\sum_{d'=0}^D\delta^{d'}R_{d'}\) in the jet variables,
+where \(R_D\ne0\). For a term from index \(k\), the rate
+\(\lambda=k\cdot\kappa\) is unchanged by differentiation.
+The polynomial degree is at most \(|k|\), and
+\[
+ |k|\leq \frac{\lambda}{\kappa_*},
+ \qquad
+ |k|=\frac{\lambda}{\kappa_*}\ \Longleftrightarrow\
+ \operatorname{supp}k\subset I_* .
+\]
+In a product of jets, the rates add and the degrees add
+at most. At rate \(j\kappa_*\), degree \(D+j\) can be reached
+only from \(R_D\) and indices supported on \(I_*\), using
+the top coefficients \(p_k\). At rate \(\lambda\), an
+\(r\)-th derivative multiplies the coefficient of the
+highest allowed degree by \((-\lambda)^r\), because a
+derivative on the polynomial lowers its degree. At rate
+zero the term is \(1\), so a positive-order derivative
+gives zero there as well.
+
+For a jet of order \(r\), the sum of the top coefficients
+at rate \(j\kappa_*\) is thus the coefficient of \(w^j\) in
+\(\mathcal E^r S\). Products of these coefficients are combined
+by the power-series product, since the rates add. Hence the
+coefficient of \(\delta^{D+j}\) in \(B_{j\kappa_*}\) is the
+coefficient of \(w^j\) in \(R_D(S,\mathcal ES,\ldots,\mathcal E^qS)\).
+All these coefficients vanish. Finally, the change from
+ordinary jets to Euler jets is triangular over \(\C(w)\)
+with nonzero diagonal \((-\kappa_*w)^r\) in order \(r\).
+It is invertible there, so \(R_D\ne0\) yields a nonzero
+ordinary differential polynomial, with polynomial coefficients
+in \(w\). This proves Lemma~\ref{lem:extraction}.
+
+\newpage
 \section{A second derivation of the coefficient polynomials}
 \label{app:coefficients}
 
-Let \(h(t,x)\) be the joint density of \((Z_N-m,X)\), interpreted
-for complex \(t\) by its conditional Gaussian formula. Introduce a
+Let \(h(\delta,x)\) be the joint density of \((Z_N-m,X)\), interpreted
+for complex \(\delta\) by its conditional Gaussian formula. Introduce a
 variable \(v\) independent of \(x\) and set \(s=\log(1+v)\) near \(v=0\).
 In the density integral for \(H\), the integrand is
-\(h(t-\log(1+z(x)),x)/\phi_V(t)\). In its Taylor expansion in \(v\)
+\(h(\delta-\log(1+z(x)),x)/\phi_V(\delta)\). In its Taylor expansion in \(v\)
 before setting \(v=z(x)\), the coefficient of \(v^j\) produces the
 terms with \(|k|=j\) by the multinomial expansion.
 
-Write \(\lambda=k\cdot\kappa\). Conditioning on \(Z_N=m+t-s\)
+Write \(\lambda=k\cdot\kappa\). Conditioning on \(Z_N=m+\delta-s\)
 directly gives
 \[
- \int_{\R^d} e^{-k\cdot x}\frac{h(t-s,x)}{\phi_V(t)}\,dx
- = \frac{\phi_V(t-s)}{\phi_V(t)}
-   \exp\left(-k\cdot\mu-\lambda(t-s)+\tfrac12 k^\top\Gamma k\right).
+ \int_{\R^d} e^{-k\cdot x}\frac{h(\delta-s,x)}{\phi_V(\delta)}\,dx
+ = \frac{\phi_V(\delta-s)}{\phi_V(\delta)}
+   \exp\left(-k\cdot\mu-\lambda(\delta-s)+\tfrac12 k^\top\Gamma k\right).
 \]
-The identity follows for real \(t,v\) from the conditional Gaussian
-moment. It extends to complex \(t\) and \(v\) near \(v=0\).
+The identity follows for real \(\delta,v\) from the conditional Gaussian
+moment. It extends to complex \(\delta\) and \(v\) near \(v=0\).
 Indeed, on compact sets in these variables, the modulus of the
 conditional density of \(Z_N-m\) given \(X=x\) is bounded by a
 constant independent of \(x\). Multiplying by \(e^{-k\cdot x}\)
@@ -527,15 +656,15 @@ and the Gaussian density of \(X\) gives an integrable majorant.
 In particular, Taylor coefficients can be taken under the integral.
 Expanding the Gaussian ratio and extracting the coefficient gives
 \begin{equation}\label{eq:fullcoefficient}
- P_k(t)=\frac{j!\exp(-k\cdot\mu+k^\top\Gamma k/2)}{\prod_i k_i!}
- [v^j](1+v)^{t/V+\lambda}
+ P_k(\delta)=\frac{j!\exp(-k\cdot\mu+k^\top\Gamma k/2)}{\prod_i k_i!}
+ [v^j](1+v)^{\delta/V+\lambda}
      \exp\left(-\frac{\log^2(1+v)}{2V}\right),
  \qquad j=|k|.
 \end{equation}
-The term \((t/V)^j\log^j(1+v)/j!\) gives the top degree in \(t\)
+The term \((\delta/V)^j\log^j(1+v)/j!\) gives the top degree in \(\delta\)
 and recovers \eqref{eq:top}. At order one we have
 \[
- P_{e_i}(t)=e^{-\mu_i+\Gamma_{ii}/2}(t/V+\kappa_i).
+ P_{e_i}(\delta)=e^{-\mu_i+\Gamma_{ii}/2}(\delta/V+\kappa_i).
 \]
 The proof of \eqref{eq:expansion} bounds the error after substituting
 \(v=z(x)\) across the integration domain.
