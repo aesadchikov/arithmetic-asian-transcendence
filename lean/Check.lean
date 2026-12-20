@@ -1,0 +1,9 @@
+import AsianOption
+
+#check AsianOption.discreteAsian_of_maillet_of_tailIdentity
+#print axioms AsianOption.price_secondDeriv_of_density
+#print axioms AsianOption.leading_tail_polynomial_eq_zero
+#print axioms AsianOption.zeroSlack_expPolyDerivative
+#print axioms AsianOption.extract_euler_ode
+#print axioms AsianOption.noGevreyBound_of_gaussian
+#print axioms AsianOption.discreteAsian_of_maillet_of_tailIdentity
