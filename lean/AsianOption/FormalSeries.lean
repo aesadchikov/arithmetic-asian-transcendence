@@ -9,7 +9,7 @@ namespace AsianOption
 
 /-- The diagonal action of minus the slowest rate times the Euler derivation. -/
 noncomputable def euler (rate : ℝ) (S : ℂ⟦X⟧) : ℂ⟦X⟧ :=
-  PowerSeries.C (-(rate : ℂ)) * (PowerSeries.X * PowerSeries.derivative ℂ S)
+  PowerSeries.C (-(rate : ℂ)) * (PowerSeries.X * PowerSeries.derivative S)
 
 theorem coeff_euler (rate : ℝ) (S : ℂ⟦X⟧) (n : ℕ) :
     PowerSeries.coeff n (euler rate S) =

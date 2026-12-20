@@ -1,5 +1,6 @@
 import AsianOption.TailAlgebra
 import AsianOption.Model
+import AsianOption.Maillet
 
 namespace AsianOption
 
@@ -45,7 +46,7 @@ conditional Gaussian moment into the leading term of the expansion. -/
 theorem gaussianTerm_eq_gapMoment {n : ℕ} (p : Parameters n) (j : ℕ) :
     gaussianTerm (linearExponent p) (halfGapVariance p) j =
       ProbabilityTheory.mgf id (ProbabilityTheory.gaussianReal (meanGap p)
-        ⟨2 * halfGapVariance p, mul_nonneg (by norm_num) (halfGapVariance_pos p).le⟩)
+        (NNReal.mk (2 * halfGapVariance p) (mul_nonneg (by norm_num) (halfGapVariance_pos p).le)))
           (-(j : ℝ)) / ((terminalVariance p)^j * (j.factorial : ℝ)) := by
   rw [ProbabilityTheory.mgf_id_gaussianReal]
   unfold gaussianTerm linearExponent
@@ -109,5 +110,12 @@ theorem discreteAsian_of_maillet_of_tailIdentity
     DiscreteAsianTheorem :=
   discreteAsian_of_maillet_of_extraction maillet
     (priceODEExtraction_of_tailIdentity tailIdentity)
+
+
+/-- The Gevrey bound is proved in `Maillet.lean`. The remaining input is
+the analytic passage from a price ODE to the tail identity. -/
+theorem discreteAsian_of_tailIdentity (tailIdentity : PriceODETailIdentity) :
+    DiscreteAsianTheorem :=
+  discreteAsian_of_maillet_of_tailIdentity eulerMaillet tailIdentity
 
 end AsianOption

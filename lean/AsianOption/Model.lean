@@ -1,9 +1,3 @@
-/-
-The differential-polynomial evaluator adapts AmericanPut/Boundary.lean from
-Alex Reddel, Anthony Sukkar, and Zachariah Shublaq's American put project.
-Source revision 3fe4ef4f0ac3061a2a77cc2017bfff03df907c5a, under Apache-2.0.
-The adaptation uses strike and the discrete Asian price. See THIRD_PARTY.md.
--/
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
@@ -47,7 +41,7 @@ theorem gap_pos {n : ℕ} (p : Parameters n) (i : Fin (n + 2)) : 0 < gap p i := 
 noncomputable def incrementLaw {n : ℕ} (p : Parameters n) :
     Measure (Fin (n + 2) → ℝ) :=
   Measure.pi fun i => ProbabilityTheory.gaussianReal (p.logDrift * gap p i)
-    ⟨p.volatility ^ 2 * gap p i, mul_nonneg (sq_nonneg _) (gap_pos p i).le⟩
+    (NNReal.mk (p.volatility ^ 2 * gap p i) (mul_nonneg (sq_nonneg _) (gap_pos p i).le))
 
 noncomputable def average {n : ℕ} (p : Parameters n) (z : Fin (n + 2) → ℝ) : ℝ :=
   ∑ i, p.weights i * p.spot * Real.exp (∑ j with j ≤ i, z j)

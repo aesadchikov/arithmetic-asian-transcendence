@@ -20,14 +20,15 @@ theorem hasDerivAt_densityPut {f : ℝ → ℝ} (hf : Continuous f) (b K : ℝ) 
   have h₀ := (hf.integral_hasStrictDerivAt 0 K).hasDerivAt
   have h₁ := (hxf.integral_hasStrictDerivAt 0 K).hasDerivAt
   convert (((hasDerivAt_id K).mul h₀).sub h₁).const_mul b using 1
-  simp only [id_eq]
-  ring
+  all_goals try funext y
+  all_goals simp only [densityPut, Pi.sub_apply, Pi.mul_apply, id_eq] <;> ring
 
 theorem hasDerivAt_densityCall {f : ℝ → ℝ} (hf : Continuous f) (b m K : ℝ) :
     HasDerivAt (densityCall f b m) (b * (∫ x in (0 : ℝ)..K, f x) - b) K := by
   convert (hasDerivAt_densityPut hf b K).add
     (((hasDerivAt_const K m).sub (hasDerivAt_id K)).const_mul b) using 1
-  ring
+  all_goals try funext y
+  all_goals (try simp only [densityCall, Pi.add_apply, Pi.sub_apply, Pi.mul_apply, id_eq]) <;> ring
 
 theorem densityPut_secondDeriv {f : ℝ → ℝ} (hf : Continuous f) (b K : ℝ) :
     deriv (deriv (densityPut f b)) K = b * f K := by

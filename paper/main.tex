@@ -489,9 +489,10 @@ differential transcendence of the American put in time to maturity
 \cite{americanput}. Continuous sampling and baskets with a tied
 largest marginal variance are outside the scope of the present theorem.
 
-A companion Lean project checks parts of the Black--Scholes proof.
-Its assembled result assumes the Gevrey bound and the analytic passage
-from a price ODE to an identity for the Gaussian tail expansion.
+A companion project in Lean 4.36 checks the full Black--Scholes
+specialization of Theorem~\ref{thm:asian} for the discounted call and
+put expectations. It proves the analytic tail estimates and the
+Gevrey bound used in the formal argument.
 The \href{https://github.com/aesadchikov/arithmetic-asian-transcendence}
 {companion repository} contains the Lean source.
 

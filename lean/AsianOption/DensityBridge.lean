@@ -1,3 +1,4 @@
+import Mathlib.Probability.Distributions.Gaussian.Real
 import AsianOption.Model
 import AsianOption.DensityPrice
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -49,11 +50,15 @@ theorem put_eq_densityPut {n : ℕ} (p : Parameters n) {f : ℝ → ℝ}
 
 
 instance {n : ℕ} (p : Parameters n) : IsProbabilityMeasure (incrementLaw p) := by
+  letI : ∀ i : Fin (n + 2), IsProbabilityMeasure (gaussianReal
+      (p.logDrift * gap p i) (NNReal.mk (p.volatility ^ 2 * gap p i) (mul_nonneg (sq_nonneg _) (gap_pos p i).le))) := fun _ => inferInstance
   unfold incrementLaw
   infer_instance
 
 theorem integrable_average {n : ℕ} (p : Parameters n) :
     Integrable (average p) (incrementLaw p) := by
+  letI : ∀ i : Fin (n + 2), IsProbabilityMeasure (gaussianReal
+      (p.logDrift * gap p i) (NNReal.mk (p.volatility ^ 2 * gap p i) (mul_nonneg (sq_nonneg _) (gap_pos p i).le))) := fun _ => inferInstance
   have hexp (i : Fin (n + 2)) : Integrable
       (fun z : Fin (n + 2) → ℝ => Real.exp (∑ j with j ≤ i, z j)) (incrementLaw p) := by
     let s (j : Fin (n + 2)) : ℝ := if j ≤ i then 1 else 0
@@ -68,16 +73,15 @@ theorem integrable_average {n : ℕ} (p : Parameters n) :
     unfold incrementLaw at hzero
     rw [integral_fintype_prod_eq_prod (fun j (x : ℝ) => Real.exp (s j * x))
       (μ := fun j => gaussianReal (p.logDrift * gap p j)
-        ⟨p.volatility ^ 2 * gap p j, mul_nonneg (sq_nonneg _) (gap_pos p j).le⟩)] at hzero
+        (NNReal.mk (p.volatility ^ 2 * gap p j) (mul_nonneg (sq_nonneg _) (gap_pos p j).le)))] at hzero
     have hm (j : Fin (n + 2)) : 0 < ∫ x, Real.exp (s j * x) ∂(gaussianReal
-        (p.logDrift * gap p j) ⟨p.volatility ^ 2 * gap p j,
-          mul_nonneg (sq_nonneg _) (gap_pos p j).le⟩) := by
+        (p.logDrift * gap p j) (NNReal.mk (p.volatility ^ 2 * gap p j) (mul_nonneg (sq_nonneg _) (gap_pos p j).le))) := by
       change 0 < mgf id _ (s j)
       rw [mgf_id_gaussianReal]
       exact Real.exp_pos _
     exact (ne_of_gt (Finset.prod_pos fun i _ => hm i)) hzero
   unfold average
-  exact integrable_finset_sum _ (fun i _ => (hexp i).const_mul (p.weights i * p.spot))
+  exact integrable_finsetSum _ (fun i _ => (hexp i).const_mul (p.weights i * p.spot))
 
 theorem call_eq_put_add {n : ℕ} (p : Parameters n) (K : ℝ) :
     call p K = put p K + p.discount * ((∫ z, average p z ∂(incrementLaw p)) - K) := by

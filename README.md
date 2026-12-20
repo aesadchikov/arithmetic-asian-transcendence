@@ -6,7 +6,7 @@ Under Black–Scholes, with positive volatility and positive weights on at least
 
 ## Lean
 
-The companion formalizes parts of the proof. Its final theorem assumes Maillet’s coefficient bound and the analytic passage from a price ODE to an identity for the Gaussian tail expansion.
+Lean 4.36 verifies the full theorem for the discounted call and put payoffs. [`AsianOption.discreteAsian`](lean/AsianOption/TailFinal.lean) rules out a nonzero polynomial ODE in strike under the stated model assumptions. The audit reports only Lean’s standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
 ```sh
 cd lean

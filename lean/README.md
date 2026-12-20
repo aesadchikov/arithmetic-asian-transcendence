@@ -1,6 +1,10 @@
-# Lean Companion
+# Discrete Asian option formalization on Lean 4.36
 
-This Lake project pins Lean and Mathlib 4.28.0.
+The Lake configuration pins AmericanPut to commit
+`3fe4ef4f0ac3061a2a77cc2017bfff03df907c5a` and uses its Mathlib 4.36
+dependency. This is the active project. The original Lean 4.28 project in
+`../lean` is a historical copy. Its vendored differential algebra and
+meromorphic germ modules are supplied here by the pinned AmericanPut package.
 
 ```sh
 lake exe cache get
@@ -8,14 +12,23 @@ lake build
 lake env lean Check.lean
 ```
 
-The formalization checks the price-to-density identities given the continuous density law, the leading-tail uniqueness lemma, the coefficient extraction and the Gaussian growth contradiction. The assembled theorem takes `EulerMaillet` and `PriceODETailIdentity` as explicit hypotheses. The latter includes the analytic estimates for the actual price and the transfer from its ODE to the Gaussian tail identity.
+[TailFinal.lean](AsianOption/TailFinal.lean) proves
+`AsianOption.discreteAsian : AsianOption.DiscreteAsianTheorem`. The theorem
+covers the actual discounted call and put payoffs for every strictly
+increasing grid of at least two positive fixing times, with positive
+weights, spot, volatility, and discount factor. The polynomial ODE
+exclusion applies on every nonempty open interval of positive strikes.
+[Check.lean](Check.lean) checks the theorem's type and prints its axioms.
 
-| Module | Contents |
-| --- | --- |
-| [Model](AsianOption/Model.lean) | Black–Scholes sampling grid, actual call and put prices, and the target proposition |
-| [DensityPrice](AsianOption/DensityPrice.lean) and [DensityBridge](AsianOption/DensityBridge.lean) | Strike derivatives and the payoff law |
-| [Rates](AsianOption/Rates.lean), [TailUniqueness](AsianOption/TailUniqueness.lean), and [TailAlgebra](AsianOption/TailAlgebra.lean) | Exponential rates, polynomial degrees, and the projection giving the formal ODE |
-| [Growth](AsianOption/Growth.lean) and [FormalSeries](AsianOption/FormalSeries.lean) | Growth obstruction for the formal Euler equation |
-| [Assembly](AsianOption/Assembly.lean) | The Gaussian coefficients and the conditional call and put theorem |
-
-The source contains no `sorry` placeholders. `Check.lean` displays the premises and kernel axioms of the checked declarations. See [the preprint](../paper/main.pdf) for the full mathematical proof.
+- [DensityODE.lean](AsianOption/DensityODE.lean) carries a price ODE to an
+  autonomous polynomial ODE for the entire normalized density.
+- [TailRegions.lean](AsianOption/TailRegions.lean) bounds the integrated
+  remainder on horizontal strips. The estimate includes paths where an
+  earlier fixing dominates.
+- [TailCoefficients.lean](AsianOption/TailCoefficients.lean) evaluates the
+  integrated Taylor terms as finite sums of polynomials times exponentials.
+  [NormalizedFiniteTail.lean](AsianOption/NormalizedFiniteTail.lean)
+  identifies the coefficients at equality in the rate and degree bound.
+- [FiniteTailAssembly.lean](AsianOption/FiniteTailAssembly.lean) derives
+  the slow Euler equation from the finite approximations and applies the
+  Gevrey growth restriction proved in [Maillet.lean](AsianOption/Maillet.lean).

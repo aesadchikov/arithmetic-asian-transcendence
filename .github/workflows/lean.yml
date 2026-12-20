@@ -17,6 +17,6 @@ jobs:
           lake-package-directory: lean
           use-mathlib-cache: "true"
           build: "true"
-      - name: Report theorem assumptions and axioms
+      - name: Check theorem type and axioms
         working-directory: lean
         run: lake env lean Check.lean
