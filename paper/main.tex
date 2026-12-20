@@ -1,16 +1,21 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,textwidth=160mm,textheight=246mm,centering]{geometry}
+\usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\definecolor{linkink}{RGB}{24,61,92}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink]{hyperref}
 \hypersetup{
   pdftitle={Differential transcendence of discretely sampled arithmetic Asian option prices},
-  pdfauthor={Andrei Sadchikov},
   pdfkeywords={arithmetic Asian options, lognormal sums, differential transcendence, Gevrey order}
 }
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
 \newtheorem{theorem}{Theorem}
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
@@ -19,11 +24,9 @@
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\Ree}{\operatorname{Re}}
-\title{Differential transcendence of discretely sampled arithmetic Asian option prices}
-\author{Andrei Sadchikov\\Bocconi University}
+\title[Arithmetic Asian option prices]{Differential transcendence of discretely sampled arithmetic Asian option prices}
 \date{20 December 2026}
 \begin{document}
-\maketitle
 
 \begin{abstract}
 A fixed-strike arithmetic Asian call or put under Black--Scholes with
@@ -37,6 +40,7 @@ differential equation for the option price would force a formal
 power series with quadratic-exponential coefficients to have
 finite Gevrey order, contradicting Maillet's theorem.
 \end{abstract}
+\maketitle
 
 \noindent\textbf{Keywords.} Arithmetic Asian options, sums of lognormals,
 differential transcendence, algebraic differential equations, Gevrey order.
@@ -237,9 +241,9 @@ Gaussian gives
  \int \phi_\Gamma(x-\mu-\kappa t)e^{-k\cdot x}Q_j(B(t,x))\,dx
  =
  e^{-k\cdot(\mu+\kappa t)+k^\top\Gamma k/2}
- \E\,Q_j\left(\frac{t}{V}+\frac{L\Gamma k-LG}{u}\right),
- \quad G\sim\mathcal N(0,\Gamma).
+ \E\,Q_j\left(\frac{t}{V}+\frac{L\Gamma k-LG}{u}\right).
 \]
+Here \(G\sim\mathcal N(0,\Gamma)\).
 For real \(t\), multiplying the Gaussian by \(e^{-k\cdot x}\)
 shifts its mean from \(\mu+\kappa t\) to \(\mu+\kappa t-\Gamma k\)
 and gives the prefactor on the right. Substituting the shifted
@@ -489,11 +493,11 @@ A companion Lean project checks parts of the Black--Scholes proof.
 Its assembled result assumes the Gevrey bound and the analytic passage
 from a price ODE to an identity for the Gaussian tail expansion.
 The \href{https://github.com/aesadchikov/arithmetic-asian-transcendence}
-{companion repository} contains the Lean source and the figure scripts.
+{companion repository} contains the Lean source.
 
 \subsection*{Acknowledgments}
-The author used AI tools to help develop and check the proof and to
-draft and revise the manuscript.
+AI tools assisted with developing and checking the proof and with
+drafting and revising the manuscript.
 
 \appendix
 \section{A second derivation of the coefficient polynomials}
