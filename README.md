@@ -2,7 +2,7 @@
 
 [Paper](paper/main.pdf) · [Zenodo preprint](https://zenodo.org/records/25468190) · [LaTeX source](paper/main.tex) · [Lean companion](lean/README.md)
 
-In this project, we prove that the price of a discretely sampled arithmetic Asian put or call has no closed-form formula within the broad class of differentially algebraic functions. The result holds in Black–Scholes with positive volatility and positive weights on at least two distinct future fixing dates.
+In this project, we prove that the price of a discretely sampled arithmetic Asian put or call has no closed-form formula within the broad class of differentially algebraic functions. The result holds in Black–Scholes with positive volatility.
 
 With all other inputs fixed, the price is **differentially transcendental in strike**. That means no nonzero polynomial relation among the strike, the price, and finitely many of its strike derivatives holds on any open interval of positive strikes. In particular, no finite formula can price these options using functions such as exp, sin, and the standard normal CDF combined by arithmetic (including multiplication) and composition.
 
