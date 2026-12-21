@@ -2,11 +2,15 @@
 
 [Paper](paper/main.pdf) · [Zenodo preprint](https://zenodo.org/records/25468190) · [LaTeX source](paper/main.tex) · [Lean companion](lean/README.md)
 
-Under Black–Scholes, with positive volatility and positive weights on at least two distinct future fixing dates, neither the fixed-strike arithmetic Asian call nor the put satisfies a nonzero algebraic ODE in strike on any open interval of positive strikes. All other inputs are fixed.
+In this project, we prove that the price of a discretely sampled arithmetic Asian put or call has no closed-form formula within the broad class of differentially algebraic functions. The result holds in Black–Scholes with positive volatility and positive weights on at least two distinct future fixing dates.
+
+With all other inputs fixed, the price is **differentially transcendental in strike**. That means no nonzero polynomial relation among the strike, the price, and finitely many of its strike derivatives holds on any open interval of positive strikes. In particular, no finite formula can price these options using functions such as exp, sin, and the standard normal CDF combined by arithmetic (including multiplication) and composition.
+
+The Black–Scholes result is formally verified in Lean 4.
 
 ## Lean
 
-Lean 4.36 verifies the full theorem for the discounted call and put payoffs. [`AsianOption.discreteAsian`](lean/AsianOption/TailFinal.lean) rules out a nonzero polynomial ODE in strike under the stated model assumptions. The audit reports only Lean’s standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+The Lean 4.36 declaration [`AsianOption.discreteAsian`](lean/AsianOption/TailFinal.lean) covers both discounted payoffs. The audit reports only Lean’s standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
 ```sh
 cd lean
