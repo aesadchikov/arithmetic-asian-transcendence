@@ -1,6 +1,6 @@
 # Arithmetic Asian option prices
 
-[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean companion](lean/README.md)
+[Paper](paper/main.pdf) · [Zenodo preprint](https://zenodo.org/records/25468190) · [LaTeX source](paper/main.tex) · [Lean companion](lean/README.md)
 
 Under Black–Scholes, with positive volatility and positive weights on at least two distinct future fixing dates, neither the fixed-strike arithmetic Asian call nor the put satisfies a nonzero algebraic ODE in strike on any open interval of positive strikes. All other inputs are fixed.
 
