@@ -20,8 +20,3 @@ lake env lean Check.lean
 ```
 
 [Build results](https://github.com/aesadchikov/arithmetic-asian-transcendence/actions/workflows/lean.yml)
-
-## Contributors
-
-- **Andrei Sadchikov** (author)
-- **OpenAI Codex** (AI assistance with research and the manuscript)
