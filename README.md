@@ -1,6 +1,6 @@
 # Arithmetic Asian option prices
 
-[Paper](paper/main.pdf) · [Zenodo preprint](https://zenodo.org/records/25468190) · [LaTeX source](paper/main.tex) · [Lean companion](lean/README.md)
+[Paper](paper/main.pdf) · [Zenodo preprint, DOI 10.5281/zenodo.25468190](https://zenodo.org/records/25468190) · [LaTeX source](paper/main.tex) · [Lean companion](lean/README.md)
 
 In this project, we prove that the price of a discretely sampled arithmetic Asian put or call has no closed-form formula within the broad class of differentially algebraic functions. The result holds in a standard Black–Scholes setting.
 
